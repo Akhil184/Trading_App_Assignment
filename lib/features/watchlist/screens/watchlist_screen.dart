@@ -304,7 +304,7 @@ class _WatchlistScreenState
 
     final result = await showDialog<String>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (dialogContext) => AlertDialog(
         title: Text(title),
         content: TextField(
           controller: controller,
@@ -316,17 +316,28 @@ class _WatchlistScreenState
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () {
+              Navigator.of(dialogContext).pop();
+            },
             child: const Text('Cancel'),
           ),
           FilledButton(
             onPressed: () {
-              Navigator.pop(context, controller.text.trim());
+              final name = controller.text.trim();
+
+              if (name.isEmpty) return;
+
+              Navigator.of(dialogContext).pop(name);
             },
             child: const Text('Save'),
           ),
         ],
       ),
+    );
+
+    // Wait until the dialog's closing animation completes.
+    await Future.delayed(
+      const Duration(milliseconds: 300),
     );
 
     controller.dispose();

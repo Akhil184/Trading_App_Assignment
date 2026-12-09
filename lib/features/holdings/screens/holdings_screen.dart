@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../data/models/holding_model.dart';
 import '../../../data/services/market_provider.dart';
 import '../../trading/controllers/trading_controller.dart';
 import '../widgets/portfolio_summary.dart';
@@ -23,7 +24,7 @@ class HoldingsScreen extends ConsumerStatefulWidget {
 
 class _HoldingsScreenState
     extends ConsumerState<HoldingsScreen> {
-  HoldingSort sortBy = HoldingSort.symbol;
+  HoldingSort sortBy = HoldingSort.pnl;
 
   @override
   Widget build(BuildContext context) {
@@ -133,7 +134,7 @@ class _HoldingsScreenState
 
 class HoldingsList extends ConsumerWidget {
   final HoldingSort sortBy;
-  final List<dynamic> holdings;
+  final List<HoldingModel> holdings;
 
   const HoldingsList({
     super.key,
